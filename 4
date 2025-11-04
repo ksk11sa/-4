@@ -1,0 +1,54 @@
+using System;
+namespace MathLibrary
+{
+    public class MathOperations
+    {
+        public double Divide(int a, int b)
+        {
+            if (b == 0)
+            {
+                throw new DivideByZeroException("Ошибка: Деление на ноль невозможно.");
+            }
+            return (double)a / b;
+        }
+    }
+}
+using System;
+using MathLibrary; 
+namespace MathConsoleApp
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            MathOperations mathOps = new MathOperations();
+            int numerator, denominator;
+
+            Console.WriteLine("Введите числитель:");
+            while (!int.TryParse(Console.ReadLine(), out numerator))
+            {
+                Console.WriteLine("Некорректный ввод. Пожалуйста, введите целое число.");
+            }
+
+            Console.WriteLine("Введите знаменатель:");
+            while (!int.TryParse(Console.ReadLine(), out denominator))
+            {
+                Console.WriteLine("Некорректный ввод. Пожалуйста, введите целое число.");
+            }
+
+            try
+            {
+                double result = mathOps.Divide(numerator, denominator);
+                Console.WriteLine($"Результат деления: {result}");
+            }
+            catch (DivideByZeroException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Произошла ошибка: {ex.Message}");
+            }
+        }
+    }
+}
